@@ -1,0 +1,66 @@
+{
+  "schema": "levelupdiag.config.v2",
+  "target_repo_root": "C:/mycode/Interaction-Kernel/Daat",
+  "workspace_root": "C:/mycode",
+  "control_dir": ".daat_diag",
+  "execution": {
+    "max_parallel": 3,
+    "default_timeout_seconds": 120,
+    "fail_fast": false,
+    "capture_limit_kb": 128,
+    "protect_tracked_files": true,
+    "restore_generated_tracked_files": [],
+    "allow_target_mutation": false,
+    "allow_network": false,
+    "active_tests_use_disposable_checkout": true
+  },
+  "scan": {
+    "exclude_dirs": [
+      ".git",
+      ".hg",
+      ".svn",
+      ".daat_diag",
+      "__pycache__",
+      ".pytest_cache",
+      "node_modules",
+      ".venv",
+      "venv",
+      "vendor",
+      "dist",
+      "build",
+      ".tox",
+      ".mypy_cache",
+      "coverage",
+      "target",
+      ".cache"
+    ],
+    "max_files": 15000,
+    "max_file_bytes": 1048576,
+    "max_security_files": 4000,
+    "large_file_bytes": 10485760
+  },
+  "toolchain": {
+    "required": [],
+    "optional": []
+  },
+  "validators": [],
+  "security": {
+    "enabled": true,
+    "scan_untracked": false,
+    "additional_patterns": [],
+    "additional_excluded_globs": []
+  },
+  "redaction": {
+    "enabled": true,
+    "replacement": "<REDACTED>"
+  },
+  "daat": {
+    "expected_version": "0.5.0",
+    "target_package": "src/daat",
+    "require_kit_pin_version": "4.0.0-draft.4",
+    "require_framework_version": "11.0.0-draft.4"
+  },
+  "qualification": {
+    "private_directory": null
+  }
+}

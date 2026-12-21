@@ -1,0 +1,5 @@
+.daat_diag/
+levelupdiag.config.local.json
+__pycache__/
+.pytest_cache/
+*.pyc

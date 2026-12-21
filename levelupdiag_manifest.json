@@ -1,0 +1,453 @@
+{
+  "schema": "levelupdiag.manifest.v2",
+  "standard": "LevelUpDiag",
+  "standard_version": "1.0.0",
+  "suite_name": "DaAT_Diag",
+  "suite_version": "1.4.0",
+  "repository_mode": "standalone-external-target",
+  "control_dir_default": ".daat_diag",
+  "levels": [
+    {
+      "id": "N00",
+      "name": "Intégrité de DaAT_Diag",
+      "module": "levels.n00_diagnostic_integrity",
+      "order": 0,
+      "category": "baseline",
+      "required": true,
+      "depends_on": [],
+      "parallel_safe": true,
+      "timeout_seconds": 120
+    },
+    {
+      "id": "N01",
+      "name": "Contexte du dépôt DaAT",
+      "module": "levels.n01_target_context",
+      "order": 10,
+      "category": "baseline",
+      "required": true,
+      "depends_on": [
+        "N00"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 120
+    },
+    {
+      "id": "N02",
+      "name": "Inventaire local DaAT",
+      "module": "levels.n02_repository_inventory",
+      "order": 20,
+      "category": "baseline",
+      "required": true,
+      "depends_on": [
+        "N01"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 120
+    },
+    {
+      "id": "N03",
+      "name": "Hygiène du dépôt",
+      "module": "levels.n03_repository_hygiene",
+      "order": 30,
+      "category": "baseline",
+      "required": true,
+      "depends_on": [
+        "N02"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 120
+    },
+    {
+      "id": "N04",
+      "name": "Découverte de l’outillage",
+      "module": "levels.n04_tooling_discovery",
+      "order": 40,
+      "category": "baseline",
+      "required": true,
+      "depends_on": [
+        "N02"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 120
+    },
+    {
+      "id": "N06",
+      "name": "Hygiène sécurité",
+      "module": "levels.n06_security_hygiene",
+      "order": 60,
+      "category": "baseline",
+      "required": true,
+      "depends_on": [
+        "N02"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 120
+    },
+    {
+      "id": "D07",
+      "name": "DaAT : capacités et version",
+      "module": "levels.daat_capabilities",
+      "order": 70,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "N01"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Diagnostic du code local uniquement; aucune admission ou écriture canonique."
+    },
+    {
+      "id": "D08",
+      "name": "Dépôts kOA : inventaire et chemins",
+      "module": "levels.daat_inventory",
+      "order": 80,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "D07"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Diagnostic du code local uniquement; aucune admission ou écriture canonique."
+    },
+    {
+      "id": "D09",
+      "name": "Framework / Kit / diK : contrats et empreintes",
+      "module": "levels.daat_contracts",
+      "order": 90,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "D08"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Diagnostic du code local uniquement; aucune admission ou écriture canonique."
+    },
+    {
+      "id": "D10",
+      "name": "Interaction Kernel : contrats et limites",
+      "module": "levels.daat_ik",
+      "order": 100,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "D07",
+        "D08"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Diagnostic du code local uniquement; aucune admission ou écriture canonique."
+    },
+    {
+      "id": "D11",
+      "name": "Interfaces des propriétaires : inventaire détaillé et lacunes",
+      "module": "levels.daat_handoffs",
+      "order": 110,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "D08"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Diagnostic du code local uniquement; aucune admission ou écriture canonique."
+    },
+    {
+      "id": "D12",
+      "name": "Provenance et paquets de revue DaAT",
+      "module": "levels.daat_proposals",
+      "order": 120,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "D07"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Diagnostic du code local uniquement; aucune admission ou écriture canonique."
+    },
+    {
+      "id": "D13",
+      "name": "Chaîne canonique : admissions et blocages",
+      "module": "levels.daat_readiness",
+      "order": 130,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Diagnostic du code local uniquement; aucune admission ou écriture canonique."
+    },
+    {
+      "id": "D14",
+      "name": "Tests locaux DaAT (sur demande)",
+      "module": "levels.daat_tests",
+      "order": 140,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "B20"
+      ],
+      "parallel_safe": false,
+      "timeout_seconds": 900,
+      "purpose": "Diagnostic du code local uniquement; aucune admission ou écriture canonique."
+    },
+    {
+      "id": "D15",
+      "name": "Démonstration synthétique hors ligne",
+      "module": "levels.daat_fixture",
+      "order": 150,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "D07"
+      ],
+      "parallel_safe": false,
+      "timeout_seconds": 180,
+      "purpose": "Diagnostic du code local uniquement; aucune admission ou écriture canonique."
+    },
+    {
+      "id": "D16",
+      "name": "Inventaire des vrais lecteurs et limites",
+      "module": "levels.daat_connectors",
+      "order": 160,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "D07"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Vérification explicite : les marqueurs statiques ne suffisent pas pour la qualification."
+    },
+    {
+      "id": "D17",
+      "name": "Invariants sémantiques et modèle Kristal",
+      "module": "levels.daat_semantics",
+      "order": 170,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "D09",
+        "D12"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Vérification explicite : les marqueurs statiques ne suffisent pas pour la qualification."
+    },
+    {
+      "id": "D18",
+      "name": "Handoffs bilatéraux et tests propriétaires",
+      "module": "levels.daat_bilateral",
+      "order": 180,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "D08"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Vérification explicite : les marqueurs statiques ne suffisent pas pour la qualification."
+    },
+    {
+      "id": "D19",
+      "name": "Sécurité effective et diffusion grand public",
+      "module": "levels.daat_operational",
+      "order": 190,
+      "category": "daat_chain",
+      "required": true,
+      "depends_on": [
+        "D07"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 180,
+      "purpose": "Vérification explicite : les marqueurs statiques ne suffisent pas pour la qualification."
+    },
+    {
+      "id": "B20",
+      "name": "Pont : registre 89 plateformes / 36 familles",
+      "module": "levels.bridge_20",
+      "order": 200,
+      "category": "information_bridge",
+      "required": true,
+      "depends_on": [
+        "N01"
+      ],
+      "parallel_safe": true,
+      "timeout_seconds": 90,
+      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+    },
+    {
+      "id": "B21",
+      "name": "Pont : routes d’accès et refus par défaut",
+      "module": "levels.bridge_21",
+      "order": 210,
+      "category": "information_bridge",
+      "required": true,
+      "depends_on": [
+        "B20"
+      ],
+      "parallel_safe": false,
+      "timeout_seconds": 180,
+      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+    },
+    {
+      "id": "B22",
+      "name": "Pont : import, contexte ChatGPT et intégrité",
+      "module": "levels.bridge_22",
+      "order": 220,
+      "category": "information_bridge",
+      "required": true,
+      "depends_on": [
+        "B20"
+      ],
+      "parallel_safe": false,
+      "timeout_seconds": 180,
+      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+    },
+    {
+      "id": "B23",
+      "name": "Pont : permissions, révocation, expiration, chemins",
+      "module": "levels.bridge_23",
+      "order": 230,
+      "category": "information_bridge",
+      "required": true,
+      "depends_on": [
+        "B20"
+      ],
+      "parallel_safe": false,
+      "timeout_seconds": 180,
+      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+    },
+    {
+      "id": "B24",
+      "name": "Pont : citations IA et refus des réponses inventées",
+      "module": "levels.bridge_24",
+      "order": 240,
+      "category": "information_bridge",
+      "required": true,
+      "depends_on": [
+        "B22"
+      ],
+      "parallel_safe": false,
+      "timeout_seconds": 180,
+      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+    },
+    {
+      "id": "B25",
+      "name": "Pont : lots, fragmentation et contrôle des pertes",
+      "module": "levels.bridge_25",
+      "order": 250,
+      "category": "information_bridge",
+      "required": true,
+      "depends_on": [
+        "B20"
+      ],
+      "parallel_safe": false,
+      "timeout_seconds": 180,
+      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+    },
+    {
+      "id": "B26",
+      "name": "Pont : garde-fous réseau et qualification externe",
+      "module": "levels.bridge_26",
+      "order": 260,
+      "category": "information_bridge",
+      "required": true,
+      "depends_on": [
+        "B21",
+        "B22",
+        "B23",
+        "B24",
+        "B25"
+      ],
+      "parallel_safe": false,
+      "timeout_seconds": 180,
+      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+    }
+  ],
+  "campaigns": {
+    "baseline": {
+      "description": "Inspection générale du dépôt, sans exécuter le code cible",
+      "levels": [
+        "N00",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N06"
+      ]
+    },
+    "chaine": {
+      "description": "HISTORIQUE, hors périmètre actuel : ancienne chaîne Kristal non canonique et owner gates. Exécution volontaire uniquement.",
+      "levels": [
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D16",
+        "D17",
+        "D18",
+        "D19"
+      ]
+    },
+    "local": {
+      "description": "Tests DaAT et fixture uniquement sur une copie temporaire; aucun réseau garanti bloqué par OS",
+      "levels": [
+        "D14",
+        "B21",
+        "B22",
+        "B23",
+        "B24",
+        "B25"
+      ]
+    },
+    "complet": {
+      "description": "Inspection du dépôt et validation intégrée du pont d’information vers ChatGPT; ancien parcours canonique hors périmètre",
+      "levels": [
+        "N00",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N06",
+        "D14",
+        "B20",
+        "B21",
+        "B22",
+        "B23",
+        "B24",
+        "B25",
+        "B26"
+      ]
+    },
+    "pont": {
+      "description": "Pont informationnel complet: acquisition, droits, ChatGPT et qualification externe; sans Kristal",
+      "levels": [
+        "B20",
+        "B21",
+        "B22",
+        "B23",
+        "B24",
+        "B25",
+        "B26"
+      ]
+    },
+    "pont-local": {
+      "description": "Pont local fonctionnel, sans prétendre qualifier les plateformes externes",
+      "levels": [
+        "B20",
+        "B21",
+        "B22",
+        "B23",
+        "B24",
+        "B25"
+      ]
+    }
+  }
+}

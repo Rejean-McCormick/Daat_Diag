@@ -1,0 +1,9 @@
+[project]
+name = "daat-diag"
+version = "1.4.0"
+description = "Standalone non-destructive DaaT information bridge to ChatGPT diagnostics"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.daat-diag]
+mode = "standalone-external-target"
