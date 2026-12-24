@@ -6,9 +6,9 @@ from .daat_common import inventory, checked_path, ReadError
 HOPS = (
     ('Skope / EncyK → Médiathèque', 'skope', 'encyk/00_system/contracts/source-evidence-handoff/2.0.0/schema.json',
      'mediatheque', 'tests/python/test_encyk_handoff_service.py'),
-    ('DaAT → Interaction Kernel', 'daat', 'src/daat/resources/contracts/owners/ik/kristal.lock.json',
+    ('Daat → Interaction Kernel', 'daat', 'src/daat/resources/contracts/owners/ik/kristal.lock.json',
      'ik', 'contracts/profiles/index.json'),
-    ('DaAT → Kristal Authoring Kit', 'daat','contracts/daat/kristal-review-handoff.prototype.schema.json',
+    ('Daat → Kristal Authoring Kit', 'daat','contracts/daat/kristal-review-handoff.prototype.schema.json',
      'kit','tools/kristal.py'),
     ('diK → Kit reviewed crosswalk', 'dik','spec/diK-1.0/AGENTS.md',
      'kit','tools/kristal.py'),

@@ -1,4 +1,4 @@
-"""Offline IK v6 pin verification. No claim of a generic DaAT ingress grant."""
+"""Offline IK v6 pin verification. No claim of a generic Daat ingress grant."""
 from __future__ import annotations
 from pathlib import Path
 from .daat_common import checked_path,parse_json,sha_file,inventory,ReadError
@@ -22,7 +22,7 @@ def run(cfg,report):
         lock=parse_json(root,'kristal.lock.json')
         exact=(lock.get('version')=='6.0.0' and lock.get('format')=='kristal.consumer-lock/v2')
         report.add('daat.ik.v6_profile','PASS' if exact else 'BLOCKED','ik',
-                   'DaaT inherited IK v6 lock remains separate from Framework v11.' if exact else 'Unknown IK lock version.',
+                   'Daat inherited IK v6 lock remains separate from Framework v11.' if exact else 'Unknown IK lock version.',
                    evidence={'version':lock.get('version')})
         profile=parse_json(root,'profiles/kristal/kristal.build.request/2.0.0/profile.json')
         sources=profile.get('source_systems',[])

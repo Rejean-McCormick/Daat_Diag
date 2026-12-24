@@ -1,4 +1,4 @@
-"""Check native DaAT proposal shapes without executing or mutating owners."""
+"""Check native Daat proposal shapes without executing or mutating owners."""
 from __future__ import annotations
 from pathlib import Path
 from .daat_common import parse_json,text,ReadError
@@ -16,7 +16,7 @@ def run(cfg,report):
               and props.get('publication_authorized',{}).get('const') is False
               and props.get('owner_contract',{}).get('type')=='null')
         report.add('daat.proposals.handoff_schema','PASS' if good else 'BLOCKED','proposals',
-                   'Noncanonical DaAT proposal schema exists with explicit authority controls.',
+                   'Noncanonical Daat proposal schema exists with explicit authority controls.',
                    evidence={'format':'daat.kristal-review-handoff/0.1.0-prototype','required_fields_found':sorted(criteria&set(props))})
     except (ReadError,OSError,TypeError,ValueError):
         report.add('daat.proposals.handoff_schema','BLOCKED','proposals','Prototype transfer schema unreadable.')

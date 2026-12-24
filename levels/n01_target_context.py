@@ -8,7 +8,7 @@ from levelupdiag_core.vcs import git_info
 def run(cfg, report):
     target = Path(cfg["_target_root"]); tool = Path(cfg["_tool_root"]); control = Path(cfg["_control_root"])
     report.add("target.root.exists", "PASS" if target.is_dir() else "CONFIG_ERROR", "target", "Target repository root is available.", path=str(target))
-    report.add("target.layout.standalone", "PASS", "target", "DaAT_Diag and DaAT are separate applications; diagnostic reports remain in DaAT_Diag.", evidence={"tool_root":str(tool),"target_root":str(target),"control_root":str(control)})
+    report.add("target.layout.standalone", "PASS", "target", "Daat_Diag and Daat are separate applications; diagnostic reports remain in Daat_Diag.", evidence={"tool_root":str(tool),"target_root":str(target),"control_root":str(control)})
     report.add("runtime.platform.detected", "PASS", "environment", "Runtime platform detected.", evidence={"system":platform.system(),"release":platform.release(),"python":sys.version.split()[0]})
     gi = git_info(target)
     if gi.get("repository"):
@@ -17,7 +17,7 @@ def run(cfg, report):
             rel_control = control.relative_to(target).as_posix()
             ignored = run_command(["git", "check-ignore", "-q", "--", rel_control], cwd=target, timeout_seconds=10, capture_limit_kb=16)
             report.add("target.control_dir.ignored", "PASS" if ignored["exit_code"] == 0 else "WARN", "vcs",
-                       "Generated DaAT_Diag evidence is ignored by Git." if ignored["exit_code"] == 0 else "Generated DaAT_Diag evidence is not ignored by Git.",
+                       "Generated Daat_Diag evidence is ignored by Git." if ignored["exit_code"] == 0 else "Generated Daat_Diag evidence is not ignored by Git.",
                        evidence={"control_dir":rel_control}, recommendation=None if ignored["exit_code"] == 0 else f"Add {rel_control}/ to the target repository ignore rules.")
         except ValueError:
             pass

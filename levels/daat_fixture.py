@@ -1,4 +1,4 @@
-"""Run DaAT CLI round-trip using throwaway synthetic records outside any owner checkout."""
+"""Run Daat CLI round-trip using throwaway synthetic records outside any owner checkout."""
 from __future__ import annotations
 import json
 import sys
@@ -81,4 +81,4 @@ def run(cfg,report):
             report.add('daat.fixture.authority','FAIL','synthetic','Cannot inspect synthetic proposal.');return
         execute('tamper-rejection',common+['kristal-verify-handoff','--handoff',str(bad)],expect_success=False)
         report.add('daat.fixture.scope','WARN','qualification',
-                   'Synthetic DaAT source -> review -> proposal only. No real Kit import or Kristal construction.')
+                   'Synthetic Daat source -> review -> proposal only. No real Kit import or Kristal construction.')

@@ -26,7 +26,10 @@ def run(cfg,report):
         entries=manifest_doc['files']
         if manifest_doc.get('format')!='daat-diag-file-manifest/1.0.0' or not isinstance(entries,dict) or len(entries)<45:
             raise ValueError('invalid manifest structure')
-        mismatches=[]
+        auxiliary=manifest_doc.get('auxiliary_files',[])
+        if auxiliary not in ([],['ZmartZnap.pyw']) or any(p not in entries for p in auxiliary):
+            raise ValueError('invalid auxiliary manifest declaration')
+        mismatches=[]; auxiliary_changes=[]
         for rel,expected in entries.items():
             p=tool/rel
             if (not isinstance(rel,str) or not rel or Path(rel).is_absolute() or '..' in Path(rel).parts or
@@ -36,11 +39,22 @@ def run(cfg,report):
             h=hashlib.sha256()
             with p.open('rb') as f:
                 for part in iter(lambda:f.read(65536),b''):h.update(part)
-            if h.hexdigest()!=expected:mismatches.append(rel)
+            actual=h.hexdigest()
+            if actual!=expected:
+                if rel in auxiliary:
+                    auxiliary_changes.append({'path':rel,'expected_sha256':expected,'observed_sha256':actual})
+                else:mismatches.append(rel)
         report.add('diagnostics.distribution_manifest','PASS' if not mismatches else 'FAIL','diagnostics',
-                   'Files match the bundled SHA-256 list (not an independent signed release).' if not mismatches
-                   else 'Bundled files mismatch release manifest.',
-                   evidence={'checked':len(entries),'mismatch_count':len(mismatches),'changed':mismatches[:20]})
+                   'Core distribution files match their bundled SHA-256 list (not an independent signed release).' if not mismatches
+                   else 'Core distribution files or required paths mismatch release manifest.',
+                   evidence={'checked':len(entries)-len(auxiliary),'mismatch_count':len(mismatches),'changed':mismatches[:20]},
+                   recommendation='Restore the reviewed release files; do not regenerate checksums to hide an unexplained mismatch.' if mismatches else None)
+        if auxiliary:
+            report.add('diagnostics.auxiliary_manifest','WARN' if auxiliary_changes else 'PASS','diagnostics',
+                       'Independent snapshot helper changed; not verified or executed by Daat_Diag.' if auxiliary_changes
+                       else 'Independent snapshot helper matches its recorded SHA-256.',
+                       evidence={'checked':len(auxiliary),'changes':auxiliary_changes},
+                       recommendation='Review and restore the independently updated ZmartZnap.pyw before using it. Core diagnostics do not execute it.' if auxiliary_changes else None)
     except (OSError,ValueError,TypeError,KeyError) as exc:
         report.add('diagnostics.distribution_manifest','CONFIG_ERROR','diagnostics',
                    'Cannot verify the bundled file manifest.',evidence=type(exc).__name__)

@@ -41,7 +41,7 @@ class Report:
     def to_dict(self, ended_at=None, override_verdict=None):
         return {
             "schema": REPORT_SCHEMA,
-            "standard": "DaAT_Diag",
+            "standard": "Daat_Diag",
             "standard_version": VERSION,
             "run_id": self.run_id,
             "level_id": self.level_id,

@@ -55,7 +55,7 @@
     "replacement": "<REDACTED>"
   },
   "daat": {
-    "expected_version": "0.5.0",
+    "expected_version": "0.5.1",
     "target_package": "src/daat",
     "require_kit_pin_version": "4.0.0-draft.4",
     "require_framework_version": "11.0.0-draft.4"

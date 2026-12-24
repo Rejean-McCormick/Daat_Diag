@@ -1,4 +1,4 @@
-"""Simple Tk desktop console for DaAT_Diag; no Orgo, databases or public listeners."""
+"""Simple Tk desktop console for Daat_Diag; no Orgo, databases or public listeners."""
 from __future__ import annotations
 import json
 import os
@@ -14,10 +14,61 @@ from .progress import decode_event
 
 COLOR={'PASS':'#107c52','WARN':'#946700','BLOCKED':'#a56600','FAIL':'#b42335','ERROR':'#b42335','INFRA_ERROR':'#b42335','CONFIG_ERROR':'#b42335'}
 
+
+def _wormhole_button(parent):
+    """Open the ecosystem navigator without sending diagnostic data."""
+    import webbrowser
+    from tkinter import PhotoImage, TclError
+
+    def open_wormhole():
+        url = "http://127.0.0.1:47653/"
+        try:
+            if webbrowser.open_new_tab(url):
+                return
+        except (OSError, webbrowser.Error):
+            pass
+        messagebox.showerror("Wormhole", f"Aucun navigateur ne s’est ouvert. Ouvrez cette adresse manuellement.\n{url}", parent=parent)
+
+    button = ttk.Button(
+        parent, text="Ouvrir Wormhole", command=open_wormhole,
+        takefocus=True, cursor="hand2", padding=(6, 3),
+    )
+    # Embedded UCKK symbol keeps the launcher independent of the working directory.
+    symbol = (
+        "iVBORw0KGgoAAAANSUhEUgAAAC4AAAAUCAYAAADyWA/8AAACzElEQVR42s2Vz29UVRTHP+f2DVjeKB"
+        "0C2GjKtKhhgfwHEDYQ48YFhEQ3NISZYdoGEkBDAsGEGNKFhQKhM51OgSUrt7pz2YVxJRsSjSLFVI2G"
+        "TtB5tDPvfllMUeOP0Jl5JZ7kJu/lvu/7fu55552DJFa7Bo7li9li/mA7mmetVwqFzdli7mK7OkcbIa"
+        "c5UHl7Pv8yCUXQ4y9JpNrVtQU+X6p+Jfg0DjSTBPTAaGEvcDBlwcSaggN4gnNg+7KjuUPdQL9x4sR6"
+        "J00LK39TLv+85uDz5fIPmF1FVnp9ZGRrp+CNRnQe2BY0NNGJ3nUi6l2Kx4G4SfNKJ/rto0d3CN6XWe"
+        "nbavWn5wZ+98aNR8guCt4bLOYPtKO1CxdcjM0C3sV2udMv5joVbpFNg76WMTWQy21arW7bj/N5ZLsF"
+        "pXuVysJzB/+yUmkgOwv0u9TqMjc0dqQfbByoB00+7ubndt2I71dmPwHmgOHB0cLbz5wDvmcSyHRT24"
+        "mAS5JHJ1cuq0Mnj/T9Z4mMFN4S9i7w2zr1dJXtrsFb7XH2C8Ft4FW/FIz/66A5darX0BSAYLKTvp04"
+        "OIBvcgaoI45li/n9/zCJHn0IvIZYNEtNJuGZCPiDavWBwRXAMM1sHRtL/1kiuTeB0wAyJr4vlR7+b8"
+        "AB6m7dOLAANtgbL3/0tGcbNg2kgF82LPtrSfmZpKTeRXakkAfNAN6c7ZH3u2iBY9IH96ZnJ5LySizj"
+        "APd/XbwJ3AGcPJ+BXV/ZWog3vDSVpFfXGe8/fDhMh2HYsOU0uAziODD8t8c+l/wZC3oifBzB+ocuiq"
+        "Lvbt163DH40NjRrG/aTjmFYBlJoTMXyvs05vqQQhmhwYvARiAt/rjvA6ybUQAsAnUgAmqt7mQRRg1U"
+        "x4jwqpnZ7xiPBTVJc0HcZBjjHdTyNwxJYLa0IvwrWQ2oGWscJgdkgAwCzNDTY7YYX3gCgF2RFDNsRC"
+        "4AAAAASUVORK5CYII="
+    )
+    try:
+        button.wormhole_logo = PhotoImage(master=button, data=symbol)
+    except TclError:
+        button.configure(text="kOA · Ouvrir Wormhole")
+    else:
+        button.configure(image=button.wormhole_logo, compound="left")
+
+    def on_return(_event):
+        button.invoke()
+        return "break"
+
+    button.bind("<Return>", on_return)
+    return button
+
+
 class Desktop(tk.Tk):
     def __init__(self,tool:Path):
         super().__init__(); self.tool=Path(tool); self.q=queue.Queue();self.busy=False;self.last=None
-        self.title('DaaT_Diag 1.4 — pont informationnel et feedback');self.geometry('1250x920');self.minsize(900,680)
+        self.title('Daat_Diag 1.4.2 — pont informationnel et feedback');self.geometry('1250x920');self.minsize(900,680)
         self.workspace=tk.StringVar(value=r'C:\mycode')
         self.target=tk.StringVar(value=r'C:\mycode\Interaction-Kernel\Daat')
         self.state=tk.StringVar(value='Prêt — aucune validation exécutée')
@@ -32,17 +83,20 @@ class Desktop(tk.Tk):
 
     def _make(self):
         wrap=ttk.Frame(self,padding=16);wrap.pack(fill='both',expand=True)
-        title=ttk.Label(wrap,text='DaAT_Diag',font=('Segoe UI',24,'bold'));title.pack(anchor='w')
-        ttk.Label(wrap,text='Validation du pont DaaT 0.5 : registres, droits, imports, contexte ChatGPT, lots, refus et feedback').pack(anchor='w',pady=(0,12))
+        wormhole_bar = ttk.Frame(wrap)
+        wormhole_bar.pack(fill="x")
+        _wormhole_button(wormhole_bar).pack(side="left", padx=(0, 10))
+        title=ttk.Label(wormhole_bar,text='Daat_Diag',font=('Segoe UI',24,'bold'));title.pack(side="left")
+        ttk.Label(wrap,text='Validation du pont Daat 0.5 : registres, droits, imports, contexte ChatGPT, lots, refus et feedback').pack(anchor='w',pady=(0,12))
         locations=ttk.LabelFrame(wrap,text='Chemins locaux kOA',padding=10);locations.pack(fill='x')
         ttk.Label(locations,text='Racine kOA').grid(row=0,column=0,sticky='w')
         ttk.Entry(locations,textvariable=self.workspace).grid(row=0,column=1,sticky='ew',padx=10,pady=3)
-        ttk.Label(locations,text='Dépôt DaAT').grid(row=1,column=0,sticky='w')
+        ttk.Label(locations,text='Dépôt Daat').grid(row=1,column=0,sticky='w')
         ttk.Entry(locations,textvariable=self.target).grid(row=1,column=1,sticky='ew',padx=10,pady=3)
         ttk.Button(locations,text='Choisir…',command=self._browse).grid(row=1,column=2)
         locations.grid_columnconfigure(1,weight=1)
         actions=ttk.Frame(wrap);actions.pack(fill='x',pady=(14,8))
-        for name,label in [('baseline','1. Dépôt'),('pont','2. Pont informationnel'),('local','3. Tests locaux'),('complet','Tout diagnostiquer')]:
+        for name,label in [('baseline','1. Dépôt'),('pont-local','2. Pont local'),('local','3. Tests locaux'),('complet-local','Tout diagnostiquer (local)')]:
             b=ttk.Button(actions,text=label,command=lambda key=name:self._start(key));b.pack(side='left',padx=(0,9));setattr(self,'button_'+name,b)
         ttk.Label(wrap,textvariable=self.state,font=('Segoe UI',11,'bold')).pack(anchor='w',pady=(2,5))
         progress_frame=ttk.Frame(wrap);progress_frame.pack(fill='x',pady=(4,8))
@@ -92,12 +146,12 @@ class Desktop(tk.Tk):
         if self.busy:return
         work=Path(self.workspace.get()).expanduser();target=Path(self.target.get()).expanduser()
         if not work.is_dir() or not target.is_dir():
-            messagebox.showerror('Chemins incorrects','Sélectionne les dossiers kOA et DaAT existants.');return
+            messagebox.showerror('Chemins incorrects','Sélectionne les dossiers kOA et Daat existants.');return
         self.busy=True;self.start_time=time.monotonic();self.elapsed_text.set('0 s');self.state.set('Validation '+selection+' en cours…')
         self.done_levels=set();self.progress_total=0;self.progress_count=0;self.current_run_id=None
         self.progress.configure(maximum=1,value=0);self.progress_text.set('Préparation…')
         self.counts_text.set('');self.summary=None
-        for key in ('baseline','pont','local','complet'):getattr(self,'button_'+key).configure(state='disabled')
+        for key in ('baseline','pont-local','local','complet-local'):getattr(self,'button_'+key).configure(state='disabled')
         self.tree.delete(*self.tree.get_children());self.stage_tree.delete(*self.stage_tree.get_children());self._append('▶ '+selection)
         env=os.environ.copy();env['DAAT_DIAG_WORKSPACE']=str(work.resolve())
         env['PYTHONDONTWRITEBYTECODE']='1'
@@ -137,7 +191,7 @@ class Desktop(tk.Tk):
                     else:self._append('Code de sortie: '+str(val))
                     self.busy=False
                     if self.start_time is not None:self.elapsed_text.set(f'{int(time.monotonic()-self.start_time)} s')
-                    for name in ('baseline','pont','local','complet'):getattr(self,'button_'+name).configure(state='normal')
+                    for name in ('baseline','pont-local','local','complet-local'):getattr(self,'button_'+name).configure(state='normal')
                     self._reload_summary()
                     if kind=='error':
                         self.state.set('Erreur de lancement — consulter les détails')
@@ -272,7 +326,7 @@ class Desktop(tk.Tk):
         except OSError as exc:messagebox.showerror('Feedback',str(exc))
 
     def _open_feedback_zip(self):
-        p=self._current_feedback_path('DaAT_Diag_FEEDBACK.zip')
+        p=self._current_feedback_path('Daat_Diag_FEEDBACK.zip') or self._current_feedback_path('DaAT_Diag_FEEDBACK.zip')
         if not p:
             messagebox.showinfo('Feedback','Aucun ZIP de la campagne actuelle.');return
         try:
@@ -290,7 +344,7 @@ class Desktop(tk.Tk):
 
     def _copy(self):
         if not self.summary:return
-        text='DaAT_Diag '+self.summary.get('selection','')+' : '+self.summary.get('verdict','')+'\n'
+        text='Daat_Diag '+self.summary.get('selection','')+' : '+self.summary.get('verdict','')+'\n'
         text+='\n'.join(x.get('id','')+' '+x.get('verdict','')+' '+x.get('name','') for x in self.summary.get('levels',[]))
         self.clipboard_clear();self.clipboard_append(text)
 

@@ -1,4 +1,4 @@
-"""Self-tests for DaAT_Diag using disposable fake checkouts only."""
+"""Self-tests for Daat_Diag using disposable fake checkouts only."""
 from __future__ import annotations
 import hashlib
 import json

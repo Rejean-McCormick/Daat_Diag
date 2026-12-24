@@ -17,7 +17,7 @@ class ProgressTests(unittest.TestCase):
     def test_progress_round_trip(self):
         event={"event":"level","id":"D12","name":"Provenance","verdict":"WARN", "completed":5,"total":19}
         self.assertEqual(decode_event(format_event(event)),event)
-        self.assertIsNone(decode_event('DaAT_Diag complet: BLOCKED'))
+        self.assertIsNone(decode_event('Daat_Diag complet: BLOCKED'))
 
     def test_malformed_framed_event_rejected(self):
         for line in (PREFIX+'null',PREFIX+'{}',PREFIX+'{"event":"level","id":"../../bad","total":19,"completed":1}',

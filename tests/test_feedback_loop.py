@@ -84,12 +84,12 @@ class HandoffFeedbackTests(unittest.TestCase):
     def test_report_feedback_consistency_checks_not_only_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
             run=Path(tmp)
-            report={'schema':'levelupdiag.report.v2','standard':'DaAT_Diag',
+            report={'schema':'levelupdiag.report.v2','standard':'Daat_Diag',
                     'standard_version':'1.3.0','run_id':'x01','level_id':'D11','level_name':'D11',
                     'verdict':'WARN','findings':[{'id':'daat.links.bilateral','verdict':'WARN','category':'handoffs',
                               'message':'Not qualified','recommendation':'Supply bilateral fixtures'}],
                     'artifacts':[],'metrics':{}}
-            summary={'schema':'levelupdiag.campaign-summary.v2','standard':'DaAT_Diag',
+            summary={'schema':'levelupdiag.campaign-summary.v2','standard':'Daat_Diag',
                      'standard_version':'1.3.0','run_id':'x01','selection':'chaine',
                      'target_repo_root':'synthetic','started_at':'2026-01-01T00:00:00Z',
                      'ended_at':'2026-01-01T00:01:00Z','verdict':'WARN','counts':{'WARN':1},

@@ -1,6 +1,6 @@
 # A11 — Raccordement documentaire au catalogue C0
 
-DaAT_Diag reste le diagnostic spécialisé. Le catalogue C0 et kOADiag décrivent
+Daat_Diag reste le diagnostic spécialisé. Le catalogue C0 et kOADiag décrivent
 les références, versions et empreintes; ils ne remplacent ni les signatures
 propriétaires ni les preuves positives/négatives à révisions exactes, ni les
 contrôles de D13 décrits dans PREUVES_QUALIFICATION.md. Le niveau daat_ik

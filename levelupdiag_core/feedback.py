@@ -18,10 +18,10 @@ OWNER_FOR_LEVEL={
     'D13':'multiple owner approvals','D14':'Daat','D15':'Daat',
     'D16':'Daat / source adapter owners','D17':'Kristal-Framework / Kit / diK',
     'D18':'bilateral producer/consumer owners','D19':'Konfid / deployment owners',
-    'B20':'DaaT / catalogue sources','B21':'DaaT / routage',
-    'B22':'DaaT / export de contexte','B23':'DaaT / permissions',
-    'B24':'DaaT / revue IA','B25':'DaaT / batch',
-    'B26':'DaaT / responsable accès externes',
+    'B20':'Daat / catalogue sources','B21':'Daat / routage',
+    'B22':'Daat / export de contexte','B23':'Daat / permissions',
+    'B24':'Daat / revue IA','B25':'Daat / batch',
+    'B26':'Daat / responsable accès externes',
 }
 PRIORITY={'FAIL':'P0','ERROR':'P0','CONFIG_ERROR':'P0','INFRA_ERROR':'P0',
           'BLOCKED':'P0','WARN':'P1','PARTIAL':'P1','SKIP':'P2','PASS':'OBSERVED'}
@@ -93,19 +93,22 @@ def _changes(previous, current):
 def build_feedback(summary,records,prior=None):
     if sum(len(x.get('findings',[])) for x in records)>MAX_FINDINGS:
         raise ValueError('Too many findings to export safely')
+    legacy=summary.get('standard')=='DaAT_Diag'
     detailed=[];actions=[];owners=[]
     for level in records:
         lid=level['level_id']
         issues=[]
         for item in level.get('findings',[]):
             fid=str(item.get('id','unknown'))
-            owner=OWNER_FOR_LEVEL.get(lid,'DaAT diagnostic')
+            owner=OWNER_FOR_LEVEL.get(lid,'DaAT diagnostic' if legacy else 'Daat diagnostic')
+            if legacy and lid in {f'B{n}' for n in range(20,27)}:
+                owner=owner.replace('Daat /','DaaT /',1)
             if lid=='D11' and fid.startswith('daat.links.'):
                 ev=item.get('evidence') or {}
                 if fid.startswith('daat.links.boundary.') and isinstance(ev,dict):
                     owner=str(ev.get('producer','?'))+' → '+str(ev.get('consumer','?'))
                 elif fid=='daat.links.custody_to_semantics':
-                    owner='Skope / Médiathèque / DaAT / Kit'
+                    owner='Skope / Médiathèque / DaAT / Kit' if legacy else 'Skope / Médiathèque / Daat / Kit'
                 else:
                     role=fid.removeprefix('daat.links.').split('.')[0]
                     owner=str(ev.get('owner') or role) if isinstance(ev,dict) else role
@@ -137,7 +140,7 @@ def build_feedback(summary,records,prior=None):
            'verdict':summary['verdict'],'levels':{r['level_id']:{'verdict':r['verdict'],
            'findings':{f['id']:f['verdict'] for f in r.get('findings',[])}} for r in records}}
     delta=_changes(prior,local)
-    return {'schema':SCHEMA,'standard':'DaAT_Diag',
+    return {'schema':SCHEMA,'standard':summary.get('standard','Daat_Diag'),
             'run_id':summary['run_id'],'selection':summary.get('selection'),
             'started_at':summary.get('started_at'),'ended_at':summary.get('ended_at'),
             'target_repo_root':summary.get('target_repo_root'),
@@ -154,7 +157,7 @@ def _cell(value):return _safe_string(value,3000).replace('|','\\|').replace('\n'
 
 
 def render_markdown(feedback):
-    f=feedback;out=[f'# DaAT_Diag — Rapport de feedback {f["run_id"]}',
+    f=feedback;out=[f'# {f["standard"]} — Rapport de feedback {f["run_id"]}',
        '',f'**Campagne :** `{f["selection"]}`  |  **Verdict :** `{f["verdict"]}`',
        f'**Dépôt :** `{f["target_repo_root"]}`',
        f'**Début :** {f["started_at"]}  |  **Fin :** {f["ended_at"]}',

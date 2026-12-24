@@ -1,6 +1,7 @@
 """Explicitly requested target tests only. Use isolated Python subprocess; never install packages."""
 from __future__ import annotations
 import sys
+import importlib.util
 import tempfile
 from pathlib import Path
 from levelupdiag_core.commands import run_command
@@ -26,6 +27,13 @@ def run(cfg,report):
     if (root/'tools'/'check_markdown_links.py').is_file():
         cmds.append(('daat-links',[sys.executable,'-B','tools/check_markdown_links.py'],120))
     for label,argv,limit in cmds:
+        if label=='daat-pytest':
+            missing=[name for name in ('pytest','jsonschema','rfc3339_validator') if importlib.util.find_spec(name) is None]
+            if missing:
+                report.add('daat.tests.'+label,'BLOCKED','target_tests',
+                           'Required local test dependencies are absent; target tests were not executed.',
+                           evidence={'missing_dependencies':missing},recommendation='Install declared test dependencies in the trusted local Python environment; no auto-installation is attempted.')
+                continue
         try:
             outcome=run_command(argv,cwd=root,timeout_seconds=limit,
                                 capture_limit_kb=cfg.get('execution',{}).get('capture_limit_kb',128),

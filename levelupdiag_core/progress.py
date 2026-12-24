@@ -1,4 +1,4 @@
-"""Line-framed progress protocol for the DaAT_Diag graphical application.
+"""Line-framed progress protocol for the Daat_Diag graphical application.
 
 Progress is based on completed diagnostic levels, never elapsed time or an
 estimated percentage. It does not grant authority or change the run verdict.

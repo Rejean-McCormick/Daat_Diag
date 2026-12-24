@@ -1,4 +1,4 @@
-# Evidence qualification — DaAT_Diag 1.2
+# Evidence qualification — Daat_Diag 1.2
 
 **This file documents a diagnostic evidence envelope, NOT an adopted Interaction Kernel / Kristal wire contract.** It never grants owner privileges or authorizes publication. Exact owner revisions, independent signed approvals, actual positive/negative fixtures and release permission are separate decisions.
 

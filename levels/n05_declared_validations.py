@@ -7,7 +7,7 @@ from levelupdiag_core.commands import normalize_command, run_command
 def run(cfg, report):
     validators=[v for v in cfg.get("validators",[]) if v.get("enabled",True)]
     if not validators:
-        report.add("validators.declared.present", "BLOCKED", "validation", "No custom validators are declared. This level provides no DaAT validation evidence.", recommendation="Use the DaAT quick, embedded or database campaign instead.")
+        report.add("validators.declared.present", "BLOCKED", "validation", "No custom validators are declared. This level provides no Daat validation evidence.", recommendation="Use the Daat quick, embedded or database campaign instead.")
         return
     target=Path(cfg["_target_root"]); execution=cfg.get("execution",{}); limit=execution.get("capture_limit_kb",256)
     for v in validators:

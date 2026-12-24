@@ -3,9 +3,9 @@ Dim fs, sh, dir, scriptPath, pyw, candidate, base, ver, versions, pathVariable, 
 Set fs = CreateObject("Scripting.FileSystemObject")
 Set sh = CreateObject("WScript.Shell")
 dir = fs.GetParentFolderName(WScript.ScriptFullName)
-scriptPath = dir & "\DaAT_Diag.pyw"
+scriptPath = dir & "\Daat_Diag.pyw"
 If Not fs.FileExists(scriptPath) Then
-    MsgBox "DaAT_Diag.pyw introuvable.", vbCritical, "DaAT_Diag"
+    MsgBox "Daat_Diag.pyw introuvable.", vbCritical, "Daat_Diag"
     WScript.Quit 1
 End If
 
@@ -43,6 +43,6 @@ Else
     sh.Run "pyw.exe -3 " & Chr(34) & scriptPath & Chr(34), 0, False
 End If
 If Err.Number <> 0 Then
-    MsgBox "Python avec Tkinter est requis (pythonw.exe ou pyw.exe)." & vbCrLf & Err.Description, vbCritical, "DaAT_Diag"
+    MsgBox "Python avec Tkinter est requis (pythonw.exe ou pyw.exe)." & vbCrLf & Err.Description, vbCritical, "Daat_Diag"
 End If
 On Error GoTo 0

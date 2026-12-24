@@ -15,14 +15,14 @@ from .progress import format_event
 
 
 def parser():
-    p = argparse.ArgumentParser(prog="daat_diag", description="DaAT_Diag — diagnostic non destructif du pont DaaT vers ChatGPT")
-    p.add_argument("--target", help="Chemin du dépôt DaAT, sans toucher aux dépôts propriétaires")
+    p = argparse.ArgumentParser(prog="daat_diag", description="Daat_Diag — diagnostic non destructif du pont Daat vers ChatGPT")
+    p.add_argument("--target", help="Chemin du dépôt Daat, sans toucher aux dépôts propriétaires")
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("doctor", help="Validate DaAT_Diag setup and checkout resolution")
+    sub.add_parser("doctor", help="Validate Daat_Diag setup and checkout resolution")
     sub.add_parser("list", help="List levels and campaigns")
     sub.add_parser("show-config", help="Print effective configuration")
     r = sub.add_parser("run", help="Run a campaign or level")
-    r.add_argument("selection", nargs="?", default="pont")
+    r.add_argument("selection", nargs="?", default="pont-local")
     r.add_argument("--jobs", type=int, help="Maximum parallel level workers")
     r.add_argument("--fail-fast", action="store_true")
     r.add_argument("--progress-json", action="store_true", help="Emit machine-readable live diagnostic level progress")
@@ -44,7 +44,7 @@ def main(argv=None):
         manifest = load_manifest(tool_root)
         if args.cmd == "doctor":
             cfg = load_config(tool_root, args.target)
-            print("DaAT_Diag doctor: PASS")
+            print("Daat_Diag doctor: PASS")
             print(f"tool_root:   {tool_root}")
             print(f"target_root: {cfg['_target_root']}")
             print(f"control_dir: {cfg['_control_root']}")
@@ -66,7 +66,7 @@ def main(argv=None):
         if args.cmd == "run":
             progress = (lambda event: print(format_event(event), flush=True)) if args.progress_json else None
             summary, code, run_root = run_campaign(tool_root, args.selection, args.target, args.jobs, args.fail_fast, progress=progress)
-            print(f"DaAT_Diag {args.selection}: {summary['verdict']}")
+            print(f"Daat_Diag {args.selection}: {summary['verdict']}")
             for row in summary["levels"]:
                 print(f"  {row['id']}  {row['verdict']:<12} {row['name']}")
             print(f"Report: {run_root / 'summary.json'}")
@@ -77,5 +77,5 @@ def main(argv=None):
             return 0
         return 64
     except (ConfigError, ManifestError, IntegrityError, OSError, ValueError) as e:
-        print(f"DaAT_Diag error: {e}", file=sys.stderr)
+        print(f"Daat_Diag error: {e}", file=sys.stderr)
         return 30

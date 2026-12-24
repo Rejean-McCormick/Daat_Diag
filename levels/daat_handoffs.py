@@ -1,4 +1,4 @@
-"""Read-only, evidence-rich inventory of DaAT -> Kristal repository interfaces.
+"""Read-only, evidence-rich inventory of Daat -> Kristal repository interfaces.
 
 All discovered capabilities are STATIC OBSERVATIONS, never proof of an executable
 handoff, an owner approval, a source-byte permission or publication authority.
@@ -15,7 +15,7 @@ from .daat_common import inventory, checked_path, sha_file, ReadError
 # asserted to be bugs; they are reported for the next owner review.
 PROFILES = {
     'daat': {
-        'title':'DaAT — ingress/mapping boundary', 'owner':'Daat',
+        'title':'Daat — ingress/mapping boundary', 'owner':'Daat',
         'marker':'src/daat/__init__.py',
         'contracts':('contracts/daat/kristal-review-handoff.prototype.schema.json',
                      'src/daat/resources/contracts/owners/ik/kristal.lock.json'),
@@ -87,7 +87,7 @@ PROFILES = {
         'tests':('tests/test_unesco_mt1_10_handoff.py',),
         'docs':('AGENTS.md','README.md'),
         'version':('VERSION','pyproject.toml'),
-        'next':'Adopt/test a DaAT candidate receiver contract; validate local builds before any separate release authorization.'
+        'next':'Adopt/test a Daat candidate receiver contract; validate local builds before any separate release authorization.'
     },
     'framework': {
         'title':'Kristal Framework — canonical semantic definitions', 'owner':'Kristal-Framework',
@@ -148,11 +148,11 @@ PROFILES = {
 BOUNDARIES = (
     ('source_to_custody','skope','mediatheque','Acquisition → custody',
      'Prove real producer/consumer fixture, license, immutable source revision and receiver-stored bytes; receipt is unsigned.'),
-    ('custody_to_mapping','mediatheque','daat','Custody → DaAT',
+    ('custody_to_mapping','mediatheque','daat','Custody → Daat',
      'Require owner-approved source-reference disclosure, verified identity/policy and exact admission schema.'),
-    ('mapping_to_semantics','daat','dik','DaAT → lexical/crosswalk',
+    ('mapping_to_semantics','daat','dik','Daat → lexical/crosswalk',
      'Require reviewed evidence with KS linkage and compatible Framework version; reject automatic exactMatch.'),
-    ('proposal_to_kit','daat','kit','DaAT → Authoring Kit',
+    ('proposal_to_kit','daat','kit','Daat → Authoring Kit',
      'Adopt owner receiver profile; bilateral positive/negative tests; fail closed without explicit decision.'),
     ('review_to_kit','kristalizer','kit','Kristalizer → Authoring Kit',
      'Test actual staged workspace build with exact external Kit pin; no source mutation.'),

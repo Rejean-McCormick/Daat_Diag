@@ -1,4 +1,15 @@
-## 1.4.0 — 2026-11-14 : pont DaaT vers ChatGPT
+## 1.4.2 — 2026-12-24
+
+- N00 reports independent ZmartZnap byte drift separately; core integrity remains fail-closed.
+- Dependency scheduler preserves the direct blocker for every downstream level.
+- Historical 1.4.0 feedback retains original owner labels during verification.
+- Target remains Daat 0.5.1.
+
+## 1.4.1 — 2026-12-24
+
+- Normalized human name Daat; local defaults and complete local campaign, version-pinned readiness alignment, external qualification remains blocked.
+
+## 1.4.0 — 2026-11-14 : pont Daat vers ChatGPT
 
 - Nouveaux niveaux B20–B26: catalogue, routes, export, droits, citations IA, lots et garde-fous réseau.
 - Campagnes `pont` / `pont-local` et `complet` recentré sur le périmètre source → ChatGPT.
@@ -6,11 +17,11 @@
 - Interface Windows et étapes fonctionnelles actualisées, sans CMD initial.
 - Aucun accès fournisseur, publication ni création de Kristal.
 
-## 1.3.1 — DaAT feedback corrective update (2026-11-14)
+## 1.3.1 — Daat feedback corrective update (2026-11-14)
 
 - D17 validates the 19 JSON archetypes instead of counting directories.
 - N06 recognizes a bounded inert secret fixture without ignoring real keys.
-- D15 exercises DaAT 0.4.3 chain audit on temporary copy.
+- D15 exercises Daat 0.4.3 chain audit on temporary copy.
 
 # Changelog
 
@@ -34,13 +45,13 @@
 
 # Changelog
 
-## 1.0.0 — DaAT_Diag (13 novembre 2026)
+## 1.0.0 — Daat_Diag (13 novembre 2026)
 
-- Adaptation autonome de LevelUpDiag-Orgo vers la chaîne DaAT/Kristal; retrait de tous les scénarios de base de données, mobile, navigateur et API Orgo.
+- Adaptation autonome de LevelUpDiag-Orgo vers la chaîne Daat/Kristal; retrait de tous les scénarios de base de données, mobile, navigateur et API Orgo.
 - Interface Windows Tkinter autonome et CLI sans installation obligatoire.
 - Inventaire des 14 chemins C0, vérification des pins Framework/Kit, parité diK et bundle IK.
 - Vérification des frontières Skope/Médiathèque/diK/Kristalizer/Kit/Konfid.
-- Deux campagnes explicites de tests : suite DaAT et test synthétique CSV → paquet de revue, avec rejet de falsification.
+- Deux campagnes explicites de tests : suite Daat et test synthétique CSV → paquet de revue, avec rejet de falsification.
 - État canonique volontairement `BLOCKED` sans admission ni preuve qualifiée.
 - Résultats isolés dans `.daat_diag` de l'application.
 

@@ -21,13 +21,13 @@ class IntegrityTests(unittest.TestCase):
         self.run=self.base/'runs'/'fake-01';self.run.mkdir(parents=True)
         self.levels=[]
         for lid,verdict in [('N00','PASS'),('D13','BLOCKED')]:
-            row={'schema':'levelupdiag.report.v2','standard':'DaAT_Diag','standard_version':'1.1.0',
+            row={'schema':'levelupdiag.report.v2','standard':'Daat_Diag','standard_version':'1.1.0',
                  'run_id':'fake-01','level_id':lid,'level_name':lid,'verdict':verdict,
                  'findings':[{'id':lid+'.case','verdict':verdict,'category':'fixture','message':'Synthetic test'}],
                  'artifacts':[],'metrics':{}}
             path=self.run/'levels'/lid/'result.json';write_json(path,row)
             self.levels.append(row)
-        summary={'schema':'levelupdiag.campaign-summary.v2','standard':'DaAT_Diag','standard_version':'1.1.0',
+        summary={'schema':'levelupdiag.campaign-summary.v2','standard':'Daat_Diag','standard_version':'1.1.0',
                  'run_id':'fake-01','selection':'fake','verdict':'BLOCKED',
                  'expected_levels':['N00','D13'],'required_levels':['N00','D13'],
                  'levels':[{'id':x['level_id'],'name':x['level_name'],'verdict':x['verdict'],

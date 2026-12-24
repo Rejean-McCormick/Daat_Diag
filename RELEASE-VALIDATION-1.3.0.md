@@ -1,6 +1,6 @@
-# DaAT_Diag 1.3 — Rapport de validation (14 novembre 2026)
+# Daat_Diag 1.3 — Rapport de validation (14 novembre 2026)
 
-**Livrable :** DaAT_Diag 1.3.0, basé sur le pack 1.2.0 de l'utilisateur, avec adaptation D11 et feedback analytique.
+**Livrable :** Daat_Diag 1.3.0, basé sur le pack 1.2.0 de l'utilisateur, avec adaptation D11 et feedback analytique.
 
 ## Vérifications exécutées sur la copie des dépôts fournis
 
@@ -12,12 +12,12 @@
 
 ## Sources et limites
 
-- La campagne exploite les **snapshots** du SmartDump, avec DaAT 0.4.2 restauré depuis son dernier pack fourni. Ce n'est pas une lecture ni une qualification d'un système de production Windows vivant.
-- Les tests locaux DaAT (D14) et la fixture synthétique (D15) sont exécutés sur copie temporaire. Les précautions fichiers ne sont pas une isolation réseau.
+- La campagne exploite les **snapshots** du SmartDump, avec Daat 0.4.2 restauré depuis son dernier pack fourni. Ce n'est pas une lecture ni une qualification d'un système de production Windows vivant.
+- Les tests locaux Daat (D14) et la fixture synthétique (D15) sont exécutés sur copie temporaire. Les précautions fichiers ne sont pas une isolation réseau.
 - Les admissions IK, les autorisations Konfid et la construction canonique par Kit restent **BLOCKED** faute de qualification des propriétaires.
 - L'interface Windows, les associations `.pyw` et les consoles masquées doivent encore être vérifiées sur une vraie machine Windows. Aucun test graphique Windows natif dans cette session.
 - L'intégrité SHA-256 est locale, elle ne signe pas les rapports et ne valide pas automatiquement leur origine.
 
 ## Intégration
 
-Décompresser dans `C:\mycode` et lancer `C:\mycode\DaAT_Diag\LANCER_DAAT_DIAG.pyw`. Les rapports résident dans `DaAT_Diag/.daat_diag/`, non inclus dans le pack de distribution. Voir `docs/FEEDBACK_LOOP.md`.
+Décompresser dans `C:\mycode` et lancer `C:\mycode\Daat_Diag\LANCER_DAAT_DIAG.pyw`. Les rapports résident dans `Daat_Diag/.daat_diag/`, non inclus dans le pack de distribution. Voir `docs/FEEDBACK_LOOP.md`.

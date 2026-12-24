@@ -33,7 +33,7 @@ def make_run_id():
 def _result_for_blocked(meta, run_id, target, deps):
     now = utc_now()
     return {
-        "schema":"levelupdiag.report.v2","standard":"DaAT_Diag","standard_version":VERSION,
+        "schema":"levelupdiag.report.v2","standard":"Daat_Diag","standard_version":VERSION,
         "run_id":run_id,"level_id":meta["id"],"level_name":meta["name"],
         "purpose":meta.get("purpose", ""),"target_repo_root":str(target),
         "started_at":now,"ended_at":now,"verdict":"BLOCKED",
@@ -71,7 +71,7 @@ def run_campaign(tool_root: Path, selection: str, target_override=None, jobs=Non
     except (OSError,ShadowError) as exc:
         before_tree = None
         target_snapshot_error = 'Cannot establish safe pre-run write guard: '+str(exc)
-    restore_paths = []  # Never modify the DaAT target to restore generated files
+    restore_paths = []  # Never modify the Daat target to restore generated files
     generated_snapshots = (snapshot_tracked_files(target, restore_paths)
                            if before_vcs and before_vcs.get("repository") else {})
     max_jobs = int(jobs or execution.get("max_parallel", 4) or 1)
@@ -111,7 +111,7 @@ def run_campaign(tool_root: Path, selection: str, target_override=None, jobs=Non
             else:
                 verdict = "INFRA_ERROR" if cp.returncode != 0 else "ERROR"
                 now = utc_now()
-                data = {"schema":"levelupdiag.report.v2","standard":"DaAT_Diag","standard_version":VERSION,
+                data = {"schema":"levelupdiag.report.v2","standard":"Daat_Diag","standard_version":VERSION,
                         "run_id":run_id,"level_id":meta["id"],"level_name":meta["name"],"purpose":meta.get("purpose", ""),
                         "target_repo_root":str(target),"started_at":now,"ended_at":now,"verdict":verdict,
                         "findings":[{"id":"diagnostics.worker.missing_result","verdict":verdict,"category":"diagnostics",
@@ -124,7 +124,7 @@ def run_campaign(tool_root: Path, selection: str, target_override=None, jobs=Non
             return data
         except subprocess.TimeoutExpired as e:
             now = utc_now()
-            data = {"schema":"levelupdiag.report.v2","standard":"DaAT_Diag","standard_version":VERSION,
+            data = {"schema":"levelupdiag.report.v2","standard":"Daat_Diag","standard_version":VERSION,
                     "run_id":run_id,"level_id":meta["id"],"level_name":meta["name"],"purpose":meta.get("purpose", ""),
                     "target_repo_root":str(target),"started_at":now,"ended_at":now,"verdict":"INFRA_ERROR",
                     "findings":[{"id":"diagnostics.worker.timeout","verdict":"INFRA_ERROR","category":"diagnostics",
@@ -150,7 +150,8 @@ def run_campaign(tool_root: Path, selection: str, target_override=None, jobs=Non
                 continue
 
             ready = []
-            for lid in list(pending):
+            blocked_in_pass = False
+            for lid in sorted(pending):
                 meta = by_id[lid]
                 deps = [d for d in meta.get("depends_on",[]) if d in by_id]
                 if all(d in results for d in deps):
@@ -158,6 +159,7 @@ def run_campaign(tool_root: Path, selection: str, target_override=None, jobs=Non
                     if bad:
                         results[lid] = _result_for_blocked(meta, run_id, target, bad)
                         pending.remove(lid)
+                        blocked_in_pass = True
                         completed_level(lid, results[lid])
                     else:
                         ready.append(meta)
@@ -179,7 +181,7 @@ def run_campaign(tool_root: Path, selection: str, target_override=None, jobs=Non
 
             if not launched and active:
                 time.sleep(0.04)
-            elif not launched and pending and not active:
+            elif not launched and pending and not active and not blocked_in_pass:
                 # Defensive cycle guard; manifest validation should normally prevent this case.
                 for lid in list(pending):
                     results[lid] = _result_for_blocked(by_id[lid], run_id, target, {"scheduler":"no runnable dependency state"})
@@ -240,7 +242,7 @@ def run_campaign(tool_root: Path, selection: str, target_override=None, jobs=Non
     counts = {v:0 for v in FINAL}
     for r in ordered: counts[r.get("verdict","ERROR")] = counts.get(r.get("verdict","ERROR"),0)+1
     summary = {
-        "schema":SUMMARY_SCHEMA,"standard":"DaAT_Diag","standard_version":VERSION,
+        "schema":SUMMARY_SCHEMA,"standard":"Daat_Diag","standard_version":VERSION,
         "run_id":run_id,"selection":selection,"target_repo_root":str(target),
         "started_at":started,"ended_at":utc_now(),"verdict":verdict,"counts":counts,
         "expected_levels":[m["id"] for m in levels],"required_levels":[m["id"] for m in levels if m.get("required")],
@@ -269,7 +271,7 @@ def run_campaign(tool_root: Path, selection: str, target_override=None, jobs=Non
     write_json(run_root / 'feedback.json', feedback)
     (run_root / 'FEEDBACK-DAAT.md').write_text(render_markdown(feedback), encoding='utf-8')
     write_json(run_root / "summary.json", summary)
-    txt = [f"DaAT_Diag {selection} - {verdict}", f"Run: {run_id}", f"Target: {target}", ""]
+    txt = [f"Daat_Diag {selection} - {verdict}", f"Run: {run_id}", f"Target: {target}", ""]
     txt += [f"{r['level_id']:>3}  {r['verdict']:<12} {r['level_name']}" for r in ordered]
     if protection and protection.get("verdict") == "ERROR":
         txt += ["", "ERROR: target protection failed; inspect target_protection in summary.json."]
@@ -298,7 +300,7 @@ def run_campaign(tool_root: Path, selection: str, target_override=None, jobs=Non
     # Portable offline feedback handoff. Includes only diagnostic artifacts, never
     # raw owner files. User should review reports before external sharing.
     import zipfile
-    feedback_zip = run_root / 'DaAT_Diag_FEEDBACK.zip'
+    feedback_zip = run_root / 'Daat_Diag_FEEDBACK.zip'
     with zipfile.ZipFile(feedback_zip, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         for rel in ('summary.json', 'summary.txt', 'feedback.json', 'FEEDBACK-DAAT.md', 'integrity.json'):
             archive.write(run_root / rel, rel)
@@ -307,6 +309,6 @@ def run_campaign(tool_root: Path, selection: str, target_override=None, jobs=Non
         for rec in ordered:
             rel = f'levels/{rec["level_id"]}/result.json'
             archive.write(run_root / rel, rel)
-    shutil.copy2(feedback_zip, latest / 'DaAT_Diag_FEEDBACK.zip')
+    shutil.copy2(feedback_zip, latest / 'Daat_Diag_FEEDBACK.zip')
     notify(event="finish", completed=total, total=total, verdict=verdict, counts=counts)
     return summary, exit_code(verdict), run_root

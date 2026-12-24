@@ -1,4 +1,4 @@
-# DaaT_Diag 1.4.0 — Validation du pont d'information DaaT 0.5
+# Daat_Diag 1.4.0 — Validation du pont d'information Daat 0.5
 
 ## Décision de périmètre
 
@@ -9,7 +9,7 @@ Ce diagnostic valide **sources accessibles → dossier contextuel → prompt et 
 - `LANCER_DAAT_DIAG.pyw` : interface sans fenêtre CMD initiale. **Pont informationnel** correspond à `pont`; **Tout diagnostiquer** correspond à `complet`.
 - `py daat_diag.py run pont` : vérifie 7 niveaux B20–B26 avec dépendances N00/N01.
 - `py daat_diag.py run pont-local` : vérifie B20–B25 sans qualification externe et sans tests historiques complets.
-- `py daat_diag.py run complet` : vérifie également le dépôt, la sécurité locale et les tests du dépôt DaaT, sur copie temporaire (14 niveaux).
+- `py daat_diag.py run complet` : vérifie également le dépôt, la sécurité locale et les tests du dépôt Daat, sur copie temporaire (14 niveaux).
 - `py daat_diag.py run chaine` : ancienne campagne Kristal hors périmètre, volontaire uniquement.
 
 Le moteur conserve les rapports par niveau, `summary.json`, `FEEDBACK-DAAT.md`, `feedback.json`, ZIP de feedback et `integrity.json`. Une barre de progression indique les niveaux **réellement terminés**.
@@ -41,4 +41,4 @@ Les tests actifs recopient le dépôt dans un répertoire temporaire, ne lisent 
 
 ## Critères d'acceptation ultérieurs
 
-Pour passer de `BLOCKED` à une qualification de connecteur, le propriétaire de chaque accès devra fournir les conditions de licence et d'usage IA, un compte d'essai autorisé, les limites HTTP/rate et pagination, des scénarios de révocation, des tests avec jeux approuvés, et des résultats traçables. Ceci reste distinct de toute éventuelle construction Kristal, totalement hors du mandat DaaT.
+Pour passer de `BLOCKED` à une qualification de connecteur, le propriétaire de chaque accès devra fournir les conditions de licence et d'usage IA, un compte d'essai autorisé, les limites HTTP/rate et pagination, des scénarios de révocation, des tests avec jeux approuvés, et des résultats traçables. Ceci reste distinct de toute éventuelle construction Kristal, totalement hors du mandat Daat.

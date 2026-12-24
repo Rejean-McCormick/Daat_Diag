@@ -1,6 +1,6 @@
-"""Lance DaAT_Diag sans console Windows (Python + Tkinter requis).
+"""Lance Daat_Diag sans console Windows (Python + Tkinter requis).
 
-Placer ce fichier dans C:\\mycode\\DaAT_Diag, a cote de levelupdiag_core/.
+Placer ce fichier dans C:\\mycode\\Daat_Diag, a cote de levelupdiag_core/.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def run() -> None:
         if sys.platform == "win32":
             try:
                 import ctypes
-                ctypes.windll.user32.MessageBoxW(0, details, "DaAT_Diag", 0x10)
+                ctypes.windll.user32.MessageBoxW(0, details, "Daat_Diag", 0x10)
             except Exception:
                 pass
         else:

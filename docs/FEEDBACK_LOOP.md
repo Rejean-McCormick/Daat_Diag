@@ -1,4 +1,4 @@
-# DaAT_Diag 1.3 — Feedback loop de diagnostic
+# Daat_Diag 1.3 — Feedback loop de diagnostic
 
 ## But
 
@@ -23,12 +23,12 @@ D11 couvre les propriétaires enregistrés dans `docs/inventory/repositories.jso
 ## Artefacts par campagne
 
 ```
-DaAT_Diag/.daat_diag/runs/<run_id>/
+Daat_Diag/.daat_diag/runs/<run_id>/
   summary.json                # métriques et verdicts
   summary.txt                 # résumé court
   feedback.json               # actions structurées et preuves des 19 niveaux
   FEEDBACK-DAAT.md            # rapport riche prêt pour analyse/correction
-  DaAT_Diag_FEEDBACK.zip      # bundle exportable à partager après revue
+  Daat_Diag_FEEDBACK.zip      # bundle exportable à partager après revue
   integrity.json              # SHA-256 des artefacts (non signé)
   previous-snapshot.json      # optionnel, dernier run préalablement vérifié
   levels/<id>/result.json     # constats du niveau, origine du feedback

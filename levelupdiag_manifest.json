@@ -2,14 +2,14 @@
   "schema": "levelupdiag.manifest.v2",
   "standard": "LevelUpDiag",
   "standard_version": "1.0.0",
-  "suite_name": "DaAT_Diag",
-  "suite_version": "1.4.0",
+  "suite_name": "Daat_Diag",
+  "suite_version": "1.4.2",
   "repository_mode": "standalone-external-target",
   "control_dir_default": ".daat_diag",
   "levels": [
     {
       "id": "N00",
-      "name": "Intégrité de DaAT_Diag",
+      "name": "Intégrité de Daat_Diag",
       "module": "levels.n00_diagnostic_integrity",
       "order": 0,
       "category": "baseline",
@@ -20,7 +20,7 @@
     },
     {
       "id": "N01",
-      "name": "Contexte du dépôt DaAT",
+      "name": "Contexte du dépôt Daat",
       "module": "levels.n01_target_context",
       "order": 10,
       "category": "baseline",
@@ -33,7 +33,7 @@
     },
     {
       "id": "N02",
-      "name": "Inventaire local DaAT",
+      "name": "Inventaire local Daat",
       "module": "levels.n02_repository_inventory",
       "order": 20,
       "category": "baseline",
@@ -85,7 +85,7 @@
     },
     {
       "id": "D07",
-      "name": "DaAT : capacités et version",
+      "name": "Daat : capacités et version",
       "module": "levels.daat_capabilities",
       "order": 70,
       "category": "daat_chain",
@@ -156,7 +156,7 @@
     },
     {
       "id": "D12",
-      "name": "Provenance et paquets de revue DaAT",
+      "name": "Provenance et paquets de revue Daat",
       "module": "levels.daat_proposals",
       "order": 120,
       "category": "daat_chain",
@@ -182,7 +182,7 @@
     },
     {
       "id": "D14",
-      "name": "Tests locaux DaAT (sur demande)",
+      "name": "Tests locaux Daat (sur demande)",
       "module": "levels.daat_tests",
       "order": 140,
       "category": "daat_chain",
@@ -277,7 +277,7 @@
       ],
       "parallel_safe": true,
       "timeout_seconds": 90,
-      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+      "purpose": "Daat 0.5.1 source -> authorized ChatGPT context; no Kristal build or publication."
     },
     {
       "id": "B21",
@@ -291,7 +291,7 @@
       ],
       "parallel_safe": false,
       "timeout_seconds": 180,
-      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+      "purpose": "Daat 0.5.1 source -> authorized ChatGPT context; no Kristal build or publication."
     },
     {
       "id": "B22",
@@ -305,7 +305,7 @@
       ],
       "parallel_safe": false,
       "timeout_seconds": 180,
-      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+      "purpose": "Daat 0.5.1 source -> authorized ChatGPT context; no Kristal build or publication."
     },
     {
       "id": "B23",
@@ -319,7 +319,7 @@
       ],
       "parallel_safe": false,
       "timeout_seconds": 180,
-      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+      "purpose": "Daat 0.5.1 source -> authorized ChatGPT context; no Kristal build or publication."
     },
     {
       "id": "B24",
@@ -333,7 +333,7 @@
       ],
       "parallel_safe": false,
       "timeout_seconds": 180,
-      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+      "purpose": "Daat 0.5.1 source -> authorized ChatGPT context; no Kristal build or publication."
     },
     {
       "id": "B25",
@@ -347,7 +347,7 @@
       ],
       "parallel_safe": false,
       "timeout_seconds": 180,
-      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+      "purpose": "Daat 0.5.1 source -> authorized ChatGPT context; no Kristal build or publication."
     },
     {
       "id": "B26",
@@ -365,7 +365,7 @@
       ],
       "parallel_safe": false,
       "timeout_seconds": 180,
-      "purpose": "DaaT 0.5.0 source -> authorized ChatGPT context; no Kristal build or publication."
+      "purpose": "Daat 0.5.1 source -> authorized ChatGPT context; no Kristal build or publication."
     }
   ],
   "campaigns": {
@@ -397,7 +397,7 @@
       ]
     },
     "local": {
-      "description": "Tests DaAT et fixture uniquement sur une copie temporaire; aucun réseau garanti bloqué par OS",
+      "description": "Tests Daat et fixture uniquement sur une copie temporaire; aucun réseau garanti bloqué par OS",
       "levels": [
         "D14",
         "B21",
@@ -441,6 +441,24 @@
     "pont-local": {
       "description": "Pont local fonctionnel, sans prétendre qualifier les plateformes externes",
       "levels": [
+        "B20",
+        "B21",
+        "B22",
+        "B23",
+        "B24",
+        "B25"
+      ]
+    },
+    "complet-local": {
+      "description": "Diagnostic complet du périmètre local actuel, sans qualification externe",
+      "levels": [
+        "N00",
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N06",
+        "D14",
         "B20",
         "B21",
         "B22",

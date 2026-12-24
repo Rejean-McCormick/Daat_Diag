@@ -33,7 +33,7 @@ def run(cfg,report):
         except Exception as exc:
             report.add('daat.semantic.schema_validator','FAIL','semantic','Invalid JSON Schema.',evidence=type(exc).__name__)
     except (OSError,ReadError,ValueError,TypeError,KeyError):
-        report.add('daat.semantic.prototype_fail_closed','BLOCKED','semantic','Exact DaAT prototype schema unavailable.')
+        report.add('daat.semantic.prototype_fail_closed','BLOCKED','semantic','Exact Daat prototype schema unavailable.')
     try:
         owner=inventory(cfg)['paths']; ar=owner.get('arketype')
         if ar and ar.is_dir():

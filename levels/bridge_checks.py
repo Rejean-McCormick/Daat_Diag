@@ -1,4 +1,4 @@
-"""DaaT 0.5 information bridge diagnostics; synthetic, offline, noncanonical.
+"""Daat 0.5 information bridge diagnostics; synthetic, offline, noncanonical.
 
 Real target code is executed only from a disposable copy. No live provider
 login, data extraction, Kristal build, publication or ChatGPT submission.
@@ -64,7 +64,7 @@ def status(report,label,out,expected=True,details=None):
 def with_shadow(cfg,report,check:Callable[[Path,Path],None]):
     source=base(cfg)
     if not (source/'src/daat/information_bridge/cli.py').is_file():
-        emit(report,'target','BLOCKED','DaaT 0.5 information bridge code absent.');return
+        emit(report,'target','BLOCKED','Daat 0.5 information bridge code absent.');return
     with tempfile.TemporaryDirectory(prefix='daat-diag-bridge-') as location:
         sandbox=Path(location)
         target=sandbox/'checkout'
@@ -151,8 +151,37 @@ def check_catalog(cfg,report):
              evidence={'error_type':type(exc).__name__,'detail':str(exc)[:160]})
 
 
+def readiness_matches(data, expected_version):
+    # Exact distinction between a dated owner declaration and unobserved connectivity.
+    return (isinstance(data,dict) and data.get('schema')=='daat.information-bridge-readiness/1.0-local'
+            and data.get('product_name')=='Daat' and data.get('product_version')==expected_version
+            and data.get('result')=='NOT_PRODUCTION_QUALIFIED'
+            and data.get('deployment_declaration')=={
+                'as_of':'2026-12-12','source':'maintainer_declaration',
+                'active_connections_declared':0,'observed':False,'scope':'local_offline_manual'}
+            and data.get('connection_observation')=={
+                'method':'none','active_connections':None,'live_connectivity_verified':False,
+                'catalog_entries_are_connections':False}
+            and isinstance(data.get('registry'),dict) and data['registry'].get('profiles')==89
+            and data.get('registry',{}).get('families')==36
+            and isinstance(data.get('components'),dict) and data['components'].get('manual_chatgpt')=='implemented_no_api_transfer'
+            and data.get('components',{}).get('kristal_authoring')=='out_of_scope')
+
+
 def check_routes(cfg,report):
     def checks(root,tmp):
+        out=cmd(root,['diagnose','--summary'])
+        if status(report,'readiness_command',out):
+            data=json.loads(out['stdout_tail'])
+            expected=cfg.get('daat',{}).get('expected_version','0.5.1')
+            good=readiness_matches(data,expected)
+            emit(report,'readiness_alignment','PASS' if good else 'FAIL',
+                 'Readiness declaration, target version and local scope agree; no live connection measured.'
+                 if good else 'Readiness report differs from the pinned local scope.',
+                 evidence={'expected_version':expected,'product_version':data.get('product_version'),
+                           'deployment_declaration':data.get('deployment_declaration'),
+                           'connection_observation':data.get('connection_observation')})
+
         for platform in ('medium','philpapers'):
             out=cmd(root,['plan','--platform',platform,'--desired','full_text_authorized'])
             if not status(report,'route_'+platform,out):continue

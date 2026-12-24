@@ -16,7 +16,7 @@ def run(cfg,report):
         try:checked_path(root,rel,limit=500_000);good=True
         except (OSError,ReadError):good=False
         report.add('daat.ops.docs.'+role,'PASS' if good else 'WARN','distribution',
-                   f'Local DaAT documentation {rel}: '+('present' if good else 'missing'))
+                   f'Local Daat documentation {rel}: '+('present' if good else 'missing'))
     report.add('daat.ops.windows_host','PASS' if os.name=='nt' else 'WARN','distribution',
                'Running on Windows.' if os.name=='nt' else 'Non-Windows host cannot prove Windows packaged launcher reliability.')
     from levelupdiag_core.qualification import evaluate
